@@ -69,8 +69,8 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
         .join(' · ');
 
     return (
-        <section className="rounded-lg border border-amber-300 bg-amber-50/60 overflow-hidden">
-            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-amber-200 bg-amber-100/60 px-4 py-3">
+        <section className="rounded-lg border border-[color:var(--fancy-p-warning-300,var(--color-amber-300))] bg-[color:var(--fancy-p-warning-50,var(--color-amber-50))]/60 overflow-hidden">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[color:var(--fancy-p-warning-200,var(--color-amber-200))] bg-[color:var(--fancy-p-warning-100,var(--color-amber-100))]/60 px-4 py-3">
                 <div>
                     <Heading as="h2" size="sm" weight="semibold" className="!text-sm">
                         Proposed changes — nothing has been saved yet
@@ -81,7 +81,7 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
                     <Button
                         onClick={onDiscard}
                         disabled={busy}
-                        className="!border !border-secondary-300 !bg-white dark:!bg-zinc-900 !text-secondary-700 !text-sm !px-3 !py-1.5 !rounded-md"
+                        className="!border !border-secondary-300 !bg-white dark:!bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))] !text-secondary-700 !text-sm !px-3 !py-1.5 !rounded-md"
                     >
                         Discard
                     </Button>
@@ -99,7 +99,7 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
                 </div>
             </header>
 
-            <ol className="divide-y divide-amber-200">
+            <ol className="divide-y divide-[color:var(--fancy-p-warning-200,var(--color-amber-200))]">
                 {plan.operations.map((op, i) => {
                     const open = expanded.has(i);
                     const attributes = Object.entries(op.attributes ?? {});
@@ -163,7 +163,7 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
                             </button>
 
                             {open && (
-                                <dl className="mt-3 grid gap-2 rounded-md bg-white/70 dark:bg-zinc-900/70 p-3 text-sm">
+                                <dl className="mt-3 grid gap-2 rounded-md bg-white/70 dark:bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))]/70 p-3 text-sm">
                                     {attributes.map(([key, value]) => (
                                         <div key={key} className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-3">
                                             <dt className="text-xs font-medium uppercase tracking-wide text-secondary-500">
@@ -184,7 +184,7 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
             </ol>
 
             {draftNote !== null && (
-                <footer className="border-t border-amber-200 px-4 py-2">
+                <footer className="border-t border-[color:var(--fancy-p-warning-200,var(--color-amber-200))] px-4 py-2">
                     <Text className="!text-xs !text-secondary-600">
                         {draftNote ?? (
                             <>
