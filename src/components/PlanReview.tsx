@@ -69,8 +69,8 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
         .join(' · ');
 
     return (
-        <section className="rounded-lg border border-[color:var(--fancy-p-warning-300,var(--color-amber-300))] bg-[color:var(--fancy-p-warning-50,var(--color-amber-50))]/60 overflow-hidden">
-            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[color:var(--fancy-p-warning-200,var(--color-amber-200))] bg-[color:var(--fancy-p-warning-100,var(--color-amber-100))]/60 px-4 py-3">
+        <section className="rounded-lg border border-[color:var(--fancy-p-warning-300,var(--color-amber-300))] bg-[color:var(--fancy-p-warning-50,var(--color-amber-50))]/60 dark:border-[color:var(--fancy-p-warning-800,var(--color-amber-800))] dark:bg-[color:var(--fancy-p-warning-950,var(--color-amber-950))]/50 overflow-hidden">
+            <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[color:var(--fancy-p-warning-200,var(--color-amber-200))] bg-[color:var(--fancy-p-warning-100,var(--color-amber-100))]/60 dark:border-[color:var(--fancy-p-warning-900,var(--color-amber-900))] dark:bg-[color:var(--fancy-p-warning-900,var(--color-amber-900))]/40 px-4 py-3">
                 <div>
                     <Heading as="h2" size="sm" weight="semibold" className="!text-sm">
                         Proposed changes — nothing has been saved yet
@@ -99,7 +99,7 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
                 </div>
             </header>
 
-            <ol className="divide-y divide-[color:var(--fancy-p-warning-200,var(--color-amber-200))]">
+            <ol className="divide-y divide-[color:var(--fancy-p-warning-200,var(--color-amber-200))] dark:divide-[color:var(--fancy-p-warning-900,var(--color-amber-900))]">
                 {plan.operations.map((op, i) => {
                     const open = expanded.has(i);
                     const attributes = Object.entries(op.attributes ?? {});
@@ -138,7 +138,7 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
                                         >
                                             {inline.map(([key, value]) => (
                                                 <span key={key} className="text-xs text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-600))]">
-                                                    <span className="font-medium uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+                                                    <span className="font-medium uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
                                                         {key}
                                                     </span>{' '}
                                                     <span className="text-[color:var(--fancy-text,var(--color-secondary-800))] dark:text-[color:var(--fancy-text-dark,var(--color-secondary-800))]">{value}</span>
@@ -148,12 +148,12 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
                                     )}
 
                                     {op.ref && (
-                                        <Text className="!text-xs !text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:!text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))] !mt-0.5">
+                                        <Text className="!text-xs !text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:!text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))] !mt-0.5">
                                             referenced later as ${op.ref}
                                         </Text>
                                     )}
                                 </span>
-                                <span className="text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))] shrink-0">
+                                <span className="text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))] shrink-0">
                                     {open
                                         ? 'Hide'
                                         : rest > 0
@@ -166,7 +166,7 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
                                 <dl className="mt-3 grid gap-2 rounded-md bg-[color:var(--fancy-surface,var(--color-white))]/70 dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]/70 p-3 text-sm">
                                     {attributes.map(([key, value]) => (
                                         <div key={key} className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-3">
-                                            <dt className="text-xs font-medium uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+                                            <dt className="text-xs font-medium uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
                                                 {key}
                                             </dt>
                                             <dd className="whitespace-pre-wrap break-words text-[color:var(--fancy-text,var(--color-secondary-800))] dark:text-[color:var(--fancy-text-dark,var(--color-secondary-800))]">
@@ -184,7 +184,7 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
             </ol>
 
             {draftNote !== null && (
-                <footer className="border-t border-[color:var(--fancy-p-warning-200,var(--color-amber-200))] px-4 py-2">
+                <footer className="border-t border-[color:var(--fancy-p-warning-200,var(--color-amber-200))] dark:border-[color:var(--fancy-p-warning-900,var(--color-amber-900))] px-4 py-2">
                     <Text className="!text-xs !text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:!text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-600))]">
                         {draftNote ?? (
                             <>

@@ -14,13 +14,17 @@ upgrading.
 
 ### Changed
 
-- **Colours read the kit-wide `--fancy-*` tokens.** The Tailwind palette classes in this package now read react-fancy's semantic roles (`--fancy-text-muted`, `--fancy-border-dark`, ...) or its `--fancy-p-*` primitives, and fall back to the exact colour they painted before. **What you have to do:** normally nothing. With no token set, every colour is the one it was. If your app already sets `--fancy-*` tokens for react-fancy, this package now follows them too, so look at it once after upgrading. Surfaces and the text on them move together, light and dark: the chat panel, message bubbles, the composer and the plan review buttons read the surface, border and text tokens. The plan review panel stays amber in both modes, through `--fancy-p-warning-*`.
+- **Colours read the kit-wide `--fancy-*` tokens.** The Tailwind palette classes in this package now read react-fancy's semantic roles (`--fancy-text-muted`, `--fancy-border-dark`, ...) or its `--fancy-p-*` primitives, and fall back to the colour they painted before. **What you have to do:** normally nothing. With no token set, the only colours that change are the ones listed under Fixed. If your app already sets `--fancy-*` tokens for react-fancy, this package now follows them too, so look at it once after upgrading. Surfaces and the text on them move together, light and dark: the chat panel, message bubbles, the composer and the plan review buttons read the surface, border and text tokens. The plan review panel is amber in both modes, through `--fancy-p-warning-*`.
 - **CI: the lab-certificate gate verifies against the lab's rotated key list.**
   The lab's first signing key is retired: certificates it already issued still
   verify, and nothing new it signs ever can. Consumers do nothing.
 - Rebranded the display name to Fancy Dev Kit (README and package description). Package names, the npm scope, URLs and the `fancy-ui` MCP id are unchanged.
 - **Docs:** `AGENTS.md` is now the guide to using this package (install, its entries on the Fancy MCP catalog server, API essentials, traps), and it ships in the package. The contributor notes it held moved to `CONTRIBUTING.md`, and `CLAUDE.md` is now a symlink to it. The README points to the MCP server and to `AGENTS.md`. No code changed; nothing to do.
 - CI: re-pin org third-party allowlist to 2614224
+
+### Fixed
+
+- **The plan review is readable in dark mode.** Its amber panel had no dark colours, so light text sat on light amber, as low as 1:1. The panel, heading strip, borders and dividers now have dark amber steps, and the muted labels on it are one step lighter: every text on it is at least 4.8:1 in dark mode. Light mode is unchanged. Nothing to do.
 
 ## [0.3.1] - 2026-11-13
 
