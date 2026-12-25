@@ -23,11 +23,11 @@ const PROSE = [
     '[&_pre]:my-2 [&_pre]:overflow-x-auto [&_pre]:rounded [&_pre]:bg-black/5 [&_pre]:dark:bg-white/10 [&_pre]:p-2',
     '[&_pre_code]:bg-transparent [&_pre_code]:p-0',
     '[&_a]:underline [&_a]:underline-offset-2',
-    '[&_blockquote]:border-l-2 [&_blockquote]:border-secondary-300 [&_blockquote]:pl-3 [&_blockquote]:italic',
+    '[&_blockquote]:border-l-2 [&_blockquote]:border-[color:var(--fancy-border,var(--color-secondary-300))] dark:[&_blockquote]:border-[color:var(--fancy-border-dark,var(--color-secondary-300))] [&_blockquote]:pl-3 [&_blockquote]:italic',
     '[&_table]:my-2 [&_table]:w-full [&_table]:text-left',
-    '[&_th]:border-b [&_th]:border-secondary-300 [&_th]:pr-3 [&_th]:font-medium',
-    '[&_td]:border-b [&_td]:border-secondary-200 [&_td]:pr-3 [&_td]:align-top',
-    '[&_hr]:my-2 [&_hr]:border-secondary-300',
+    '[&_th]:border-b [&_th]:border-[color:var(--fancy-border,var(--color-secondary-300))] dark:[&_th]:border-[color:var(--fancy-border-dark,var(--color-secondary-300))] [&_th]:pr-3 [&_th]:font-medium',
+    '[&_td]:border-b [&_td]:border-[color:var(--fancy-border,var(--color-secondary-200))] dark:[&_td]:border-[color:var(--fancy-border-dark,var(--color-secondary-200))] [&_td]:pr-3 [&_td]:align-top',
+    '[&_hr]:my-2 [&_hr]:border-[color:var(--fancy-border,var(--color-secondary-300))] dark:[&_hr]:border-[color:var(--fancy-border-dark,var(--color-secondary-300))]',
 ].join(' ');
 
 export interface ChatTranscriptProps {
@@ -58,11 +58,11 @@ export function ChatTranscript({ history, agentName, thinking, emptyState }: Cha
             <div className="flex flex-1 items-center justify-center px-6 py-12 text-center">
                 {emptyState ?? (
                     <div className="max-w-md">
-                        <Text className="!text-sm !text-secondary-600">
+                        <Text className="!text-sm !text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:!text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-600))]">
                             Describe the course you want, or attach the material to build it from —
                             a handbook, a slide deck, a question bank.
                         </Text>
-                        <Text className="!text-xs !text-secondary-500 !mt-3">
+                        <Text className="!text-xs !text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:!text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))] !mt-3">
                             {agentName} drafts changes for you to review. It cannot save anything itself.
                         </Text>
                     </div>
@@ -80,7 +80,7 @@ export function ChatTranscript({ history, agentName, thinking, emptyState }: Cha
             {thinking && (
                 <div className="flex gap-3">
                     <Who label={agentName} />
-                    <div className="rounded-lg bg-secondary-100 px-3 py-2">
+                    <div className="rounded-lg bg-[color:var(--fancy-surface-muted,var(--color-secondary-100))] dark:bg-[color:var(--fancy-surface-muted-dark,var(--color-secondary-100))] px-3 py-2">
                         <span className="inline-flex gap-1" aria-label={`${agentName} is working`}>
                             <Dot delay="0ms" />
                             <Dot delay="150ms" />
@@ -111,7 +111,7 @@ function Bubble({ entry, agentName }: { entry: ChatEntry; agentName: string }) {
                               // build declares the token, and elsewhere left white
                               // text on the page background (1.04:1).
                               'bg-[color:var(--color-brand,var(--color-violet-600))] text-[color:var(--color-brand-contrast,var(--color-white))] whitespace-pre-wrap'
-                            : 'bg-secondary-100 text-secondary-900'
+                            : 'bg-[color:var(--fancy-surface-muted,var(--color-secondary-100))] dark:bg-[color:var(--fancy-surface-muted-dark,var(--color-secondary-100))] text-[color:var(--fancy-text,var(--color-secondary-900))] dark:text-[color:var(--fancy-text-dark,var(--color-secondary-900))]'
                     }`}
                 >
                     {mine ? (
@@ -143,7 +143,7 @@ function Bubble({ entry, agentName }: { entry: ChatEntry; agentName: string }) {
 function Who({ label }: { label: string }) {
     return (
         <div className="shrink-0 pt-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-secondary-500">
+            <span className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
                 {label}
             </span>
         </div>
@@ -153,7 +153,7 @@ function Who({ label }: { label: string }) {
 function Dot({ delay }: { delay: string }) {
     return (
         <span
-            className="h-1.5 w-1.5 rounded-full bg-secondary-400 animate-bounce"
+            className="h-1.5 w-1.5 rounded-full bg-[color:var(--fancy-text-faint,var(--color-secondary-400))] dark:bg-[color:var(--fancy-text-faint-dark,var(--color-secondary-400))] animate-bounce"
             style={{ animationDelay: delay }}
         />
     );

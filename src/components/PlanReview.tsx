@@ -75,13 +75,13 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
                     <Heading as="h2" size="sm" weight="semibold" className="!text-sm">
                         Proposed changes — nothing has been saved yet
                     </Heading>
-                    {summary && <Text className="!text-xs !text-secondary-600 !mt-0.5">{summary}</Text>}
+                    {summary && <Text className="!text-xs !text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:!text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-600))] !mt-0.5">{summary}</Text>}
                 </div>
                 <div className="flex gap-2">
                     <Button
                         onClick={onDiscard}
                         disabled={busy}
-                        className="!border !border-secondary-300 !bg-white dark:!bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))] !text-secondary-700 !text-sm !px-3 !py-1.5 !rounded-md"
+                        className="!border !border-[color:var(--fancy-border,var(--color-secondary-300))] dark:!border-[color:var(--fancy-border-dark,var(--color-secondary-300))] !bg-[color:var(--fancy-surface,var(--color-white))] dark:!bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))] !text-[color:var(--fancy-text-soft,var(--color-secondary-700))] dark:!text-[color:var(--fancy-text-soft-dark,var(--color-secondary-700))] !text-sm !px-3 !py-1.5 !rounded-md"
                     >
                         Discard
                     </Button>
@@ -137,23 +137,23 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
                                             data-plan-op-fields={i}
                                         >
                                             {inline.map(([key, value]) => (
-                                                <span key={key} className="text-xs text-secondary-600">
-                                                    <span className="font-medium uppercase tracking-wide text-secondary-500">
+                                                <span key={key} className="text-xs text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-600))]">
+                                                    <span className="font-medium uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
                                                         {key}
                                                     </span>{' '}
-                                                    <span className="text-secondary-800">{value}</span>
+                                                    <span className="text-[color:var(--fancy-text,var(--color-secondary-800))] dark:text-[color:var(--fancy-text-dark,var(--color-secondary-800))]">{value}</span>
                                                 </span>
                                             ))}
                                         </span>
                                     )}
 
                                     {op.ref && (
-                                        <Text className="!text-xs !text-secondary-500 !mt-0.5">
+                                        <Text className="!text-xs !text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:!text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))] !mt-0.5">
                                             referenced later as ${op.ref}
                                         </Text>
                                     )}
                                 </span>
-                                <span className="text-xs text-secondary-500 shrink-0">
+                                <span className="text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))] shrink-0">
                                     {open
                                         ? 'Hide'
                                         : rest > 0
@@ -163,13 +163,13 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
                             </button>
 
                             {open && (
-                                <dl className="mt-3 grid gap-2 rounded-md bg-white/70 dark:bg-[color:var(--fancy-p-neutral-900,var(--color-zinc-900))]/70 p-3 text-sm">
+                                <dl className="mt-3 grid gap-2 rounded-md bg-[color:var(--fancy-surface,var(--color-white))]/70 dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]/70 p-3 text-sm">
                                     {attributes.map(([key, value]) => (
                                         <div key={key} className="grid sm:grid-cols-[10rem_1fr] gap-1 sm:gap-3">
-                                            <dt className="text-xs font-medium uppercase tracking-wide text-secondary-500">
+                                            <dt className="text-xs font-medium uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
                                                 {key}
                                             </dt>
-                                            <dd className="whitespace-pre-wrap break-words text-secondary-800">
+                                            <dd className="whitespace-pre-wrap break-words text-[color:var(--fancy-text,var(--color-secondary-800))] dark:text-[color:var(--fancy-text-dark,var(--color-secondary-800))]">
                                                 {value !== null && typeof value === 'object'
                                                     ? JSON.stringify(value, null, 2)
                                                     : String(value)}
@@ -185,7 +185,7 @@ export function PlanReview({ plan, onApply, onDiscard, busy, draftNote, color = 
 
             {draftNote !== null && (
                 <footer className="border-t border-[color:var(--fancy-p-warning-200,var(--color-amber-200))] px-4 py-2">
-                    <Text className="!text-xs !text-secondary-600">
+                    <Text className="!text-xs !text-[color:var(--fancy-text-subtle,var(--color-secondary-600))] dark:!text-[color:var(--fancy-text-subtle-dark,var(--color-secondary-600))]">
                         {draftNote ?? (
                             <>
                                 Applied changes are saved as <strong>drafts</strong>. Publishing stays a

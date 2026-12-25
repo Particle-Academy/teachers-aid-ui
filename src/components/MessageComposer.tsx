@@ -89,8 +89,8 @@ export function MessageComposer({
                 setDragging(false);
                 addFiles(e.dataTransfer.files);
             }}
-            className={`border-t px-4 py-3 transition ${
-                dragging ? 'border-brand bg-primary-50 dark:bg-primary-950' : 'border-secondary-200 bg-white dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]'
+            className={`border-t px-4 py-3 transition text-[color:var(--fancy-text,inherit)] dark:text-[color:var(--fancy-text-dark,inherit)] ${
+                dragging ? 'border-brand bg-[color:var(--fancy-p-accent-50,var(--color-primary-50))] dark:bg-[color:var(--fancy-p-accent-950,var(--color-primary-950))]' : 'border-[color:var(--fancy-border,var(--color-secondary-200))] dark:border-[color:var(--fancy-border-dark,var(--color-secondary-200))] bg-[color:var(--fancy-surface,var(--color-white))] dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]'
             }`}
         >
             {files.length > 0 && (
@@ -103,7 +103,7 @@ export function MessageComposer({
                             <button
                                 type="button"
                                 onClick={() => setFiles((c) => c.filter((_, j) => j !== i))}
-                                className="text-xs text-secondary-500 hover:text-primary-600"
+                                className="text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))] hover:text-primary-600 dark:hover:text-primary-600"
                                 aria-label={`Remove ${file.name}`}
                             >
                                 ×
@@ -117,7 +117,7 @@ export function MessageComposer({
                 <button
                     type="button"
                     onClick={() => inputRef.current?.click()}
-                    className="shrink-0 rounded-md border border-secondary-300 px-3 py-2 text-sm text-secondary-700 hover:bg-secondary-50"
+                    className="shrink-0 rounded-md border border-[color:var(--fancy-border,var(--color-secondary-300))] dark:border-[color:var(--fancy-border-dark,var(--color-secondary-300))] px-3 py-2 text-sm text-[color:var(--fancy-text-soft,var(--color-secondary-700))] dark:text-[color:var(--fancy-text-soft-dark,var(--color-secondary-700))] hover:bg-[color:var(--fancy-surface-hover,var(--color-secondary-50))] dark:hover:bg-[color:var(--fancy-surface-hover-dark,var(--color-secondary-50))]"
                     title="Attach course material"
                 >
                     Attach
@@ -138,7 +138,7 @@ export function MessageComposer({
                     onChange={(e) => setMessage(e.target.value)}
                     onKeyDown={onKeyDown}
                     placeholder={`Ask ${agentName} to draft or update course material…`}
-                    className="flex-1 resize-none rounded-md border border-secondary-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/15 disabled:bg-secondary-50"
+                    className="flex-1 resize-none rounded-md border border-[color:var(--fancy-border,var(--color-secondary-300))] dark:border-[color:var(--fancy-border-dark,var(--color-secondary-300))] px-3 py-2 text-sm focus:border-primary-500 dark:focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/15 disabled:bg-[color:var(--fancy-surface-muted,var(--color-secondary-50))] dark:disabled:bg-[color:var(--fancy-surface-muted-dark,var(--color-secondary-50))]"
                 />
 
                 <Button
@@ -159,7 +159,7 @@ export function MessageComposer({
                 </Button>
             </div>
 
-            <Text className="!text-[11px] !text-secondary-500 !mt-1.5">
+            <Text className="!text-[11px] !text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:!text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))] !mt-1.5">
                 {hint ?? (
                     <>
                         PDF and images are read directly; Word, Excel, PowerPoint and CSV are converted
