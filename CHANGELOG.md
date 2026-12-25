@@ -24,6 +24,7 @@ upgrading.
 
 ### Fixed
 
+- **Muted labels are readable in dark mode.** With no `--fancy-text-muted-dark` set, chat and composer labels were zinc-500 (3.7:1 on zinc-900); they are now zinc-400 (6.7:1), react-fancy's own value for that token. The typing dots are one step lighter too, for the same reason. Nothing to do.
 - **The plan review is readable in dark mode.** Its amber panel had no dark colours, so light text sat on light amber, as low as 1:1. The panel, heading strip, borders and dividers now have dark amber steps, and the muted labels on it are one step lighter: every text on it is at least 4.8:1 in dark mode. Light mode is unchanged. Nothing to do.
 
 ## [0.3.1] - 2026-11-13

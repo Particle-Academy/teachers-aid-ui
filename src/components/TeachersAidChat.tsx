@@ -64,7 +64,7 @@ export function TeachersAidChat({
 
             <div className="flex min-h-[28rem] flex-col overflow-hidden text-[color:var(--fancy-text,inherit)] dark:text-[color:var(--fancy-text-dark,inherit)] rounded-lg border border-[color:var(--fancy-border,var(--color-secondary-200))] dark:border-[color:var(--fancy-border-dark,var(--color-secondary-200))] bg-[color:var(--fancy-surface,var(--color-white))] dark:bg-[color:var(--fancy-surface-dark,var(--color-zinc-900))]">
                 <div className="flex items-center justify-between border-b border-[color:var(--fancy-border,var(--color-secondary-200))] dark:border-[color:var(--fancy-border-dark,var(--color-secondary-200))] px-4 py-2">
-                    <Text className="!text-xs !font-semibold !uppercase !tracking-wide !text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:!text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+                    <Text className="!text-xs !font-semibold !uppercase !tracking-wide !text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:!text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
                         Conversation
                     </Text>
                     {onReset && history.length > 0 && (
@@ -72,7 +72,7 @@ export function TeachersAidChat({
                             type="button"
                             onClick={onReset}
                             disabled={busy}
-                            className="text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))] hover:text-primary-600 dark:hover:text-primary-600 disabled:opacity-50"
+                            className="text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))] hover:text-primary-600 dark:hover:text-primary-600 disabled:opacity-50"
                         >
                             Clear conversation
                         </button>

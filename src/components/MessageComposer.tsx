@@ -103,7 +103,7 @@ export function MessageComposer({
                             <button
                                 type="button"
                                 onClick={() => setFiles((c) => c.filter((_, j) => j !== i))}
-                                className="text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))] hover:text-primary-600 dark:hover:text-primary-600"
+                                className="text-xs text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))] hover:text-primary-600 dark:hover:text-primary-600"
                                 aria-label={`Remove ${file.name}`}
                             >
                                 ×
@@ -159,7 +159,7 @@ export function MessageComposer({
                 </Button>
             </div>
 
-            <Text className="!text-[11px] !text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:!text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))] !mt-1.5">
+            <Text className="!text-[11px] !text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:!text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))] !mt-1.5">
                 {hint ?? (
                     <>
                         PDF and images are read directly; Word, Excel, PowerPoint and CSV are converted

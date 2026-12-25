@@ -62,7 +62,7 @@ export function ChatTranscript({ history, agentName, thinking, emptyState }: Cha
                             Describe the course you want, or attach the material to build it from —
                             a handbook, a slide deck, a question bank.
                         </Text>
-                        <Text className="!text-xs !text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:!text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))] !mt-3">
+                        <Text className="!text-xs !text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:!text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))] !mt-3">
                             {agentName} drafts changes for you to review. It cannot save anything itself.
                         </Text>
                     </div>
@@ -143,7 +143,7 @@ function Bubble({ entry, agentName }: { entry: ChatEntry; agentName: string }) {
 function Who({ label }: { label: string }) {
     return (
         <div className="shrink-0 pt-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-500))]">
+            <span className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--fancy-text-muted,var(--color-secondary-500))] dark:text-[color:var(--fancy-text-muted-dark,var(--color-secondary-600))]">
                 {label}
             </span>
         </div>
@@ -153,7 +153,7 @@ function Who({ label }: { label: string }) {
 function Dot({ delay }: { delay: string }) {
     return (
         <span
-            className="h-1.5 w-1.5 rounded-full bg-[color:var(--fancy-text-faint,var(--color-secondary-400))] dark:bg-[color:var(--fancy-text-faint-dark,var(--color-secondary-400))] animate-bounce"
+            className="h-1.5 w-1.5 rounded-full bg-[color:var(--fancy-text-faint,var(--color-secondary-400))] dark:bg-[color:var(--fancy-text-faint-dark,var(--color-secondary-500))] animate-bounce"
             style={{ animationDelay: delay }}
         />
     );
