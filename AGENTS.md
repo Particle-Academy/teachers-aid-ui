@@ -10,7 +10,7 @@ is, is in [README.md](./README.md). Notes for working ON this repo's code are in
 npm install @particle-academy/teachers-aid-ui
 ```
 
-- **Peers:** `@particle-academy/react-fancy` `>=4`, `react ^19`,
+- **Peers:** `@particle-academy/react-fancy` `>=6.34.0`, `react ^19`,
   `react-dom ^19`. **Node:** `>=22`.
 - **Tailwind v4 must scan the package**, or it emits none of its classes:
 

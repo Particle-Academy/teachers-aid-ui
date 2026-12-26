@@ -42,7 +42,7 @@ npm test          # vitest run
   transport, the component supplies the surface.
 - **Controlled, per the Fancy component contract.** `value` + `onChange`, stable
   `data-*` handles, JSON-friendly props.
-- **Peer, not dependency, on `react-fancy`** (`>=4`).
+- **Peer, not dependency, on `react-fancy`** (`>=6.34.0`, for theme-aware neutral badges).
 
 ## Rule for whoever wires the backend
 

@@ -19,7 +19,7 @@ The React half of [`particle-academy/teachers-aid`](https://github.com/Particle-
 npm install @particle-academy/teachers-aid-ui
 ```
 
-Peer deps: `react` 19 and `@particle-academy/react-fancy` v4+.
+Peer deps: `react` 19 and `@particle-academy/react-fancy` >=6.34.0.
 
 Tailwind must be told to scan the package, or it emits none of the classes:
 

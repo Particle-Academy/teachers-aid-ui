@@ -10,6 +10,16 @@ upgrading.
 
 ## [Unreleased]
 
+### Changed
+
+- **BREAKING: requires react-fancy 6.34.0 or newer.** Upgrade the host's peer to receive
+  the shared theme-aware neutral Badge styles.
+
+### Fixed
+
+- Attachment badges follow the host theme instead of forcing blue, in both
+  light and dark modes.
+
 ## [0.4.0] - 2026-12-25
 
 ### Changed

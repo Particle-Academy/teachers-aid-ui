@@ -97,7 +97,7 @@ export function MessageComposer({
                 <div className="mb-2 flex flex-wrap gap-1.5">
                     {files.map((file, i) => (
                         <span key={`${file.name}:${i}`} className="inline-flex items-center gap-1">
-                            <Badge color="blue" variant="soft" size="sm">
+                            <Badge variant="soft" size="sm">
                                 {file.name} · {Math.max(1, Math.round(file.size / 1024))} KB
                             </Badge>
                             <button
