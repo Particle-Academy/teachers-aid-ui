@@ -10,6 +10,8 @@ upgrading.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-26
+
 ### Changed
 
 - **BREAKING: requires react-fancy 6.34.0 or newer.** Upgrade the host's peer to receive
