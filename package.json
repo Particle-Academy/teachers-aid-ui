@@ -1,6 +1,6 @@
 {
     "name": "@particle-academy/teachers-aid-ui",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "description": "Teachers Aid Chat UX — an authoring chat with file drop and a propose-then-approve plan review, built on Fancy Dev Kit primitives.",
     "keywords": [
         "ai",
@@ -54,12 +54,12 @@
         "test:watch": "vitest"
     },
     "peerDependencies": {
-        "@particle-academy/react-fancy": ">=6.34.0",
+        "@particle-academy/react-fancy": ">=6.39.0",
         "react": "^19.0.0",
         "react-dom": "^19.0.0"
     },
     "devDependencies": {
-        "@particle-academy/react-fancy": "^6.34.0",
+        "@particle-academy/react-fancy": "^6.39.0",
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.4",
         "jsdom": "^29.1.1",

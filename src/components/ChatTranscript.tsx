@@ -1,4 +1,4 @@
-import { Badge, ContentRenderer, Text } from '@particle-academy/react-fancy';
+import { Badge, CHAT_CONTENT_POLICY, ContentRenderer, Text } from '@particle-academy/react-fancy';
 import { useEffect, useRef } from 'react';
 import type { ChatEntry } from '../types';
 
@@ -121,9 +121,10 @@ function Bubble({ entry, agentName }: { entry: ChatEntry; agentName: string }) {
                     ) : (
                         // Model output is markdown, and it is not trusted input —
                         // it can carry whatever an uploaded file talked it into
-                        // writing. ContentRenderer sanitizes by default; never
-                        // pass `unsafe` here.
-                        <ContentRenderer value={body} format="markdown" className={PROSE} />
+                        // writing. The chat policy turns images into links, so a
+                        // reply cannot load anything by being shown. Never pass
+                        // `unsafe` or a looser policy here.
+                        <ContentRenderer value={body} format="markdown" sanitize={CHAT_CONTENT_POLICY} className={PROSE} />
                     )}
                 </div>
                 {entry.files && entry.files.length > 0 && (

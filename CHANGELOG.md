@@ -10,6 +10,19 @@ upgrading.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-30
+
+### Security
+
+- **Assistant replies are shown with react-fancy's chat content policy.** Images become
+  visible links instead of loading by themselves, and inline styles, media and unrelated
+  classes are left out. Text, lists, tables, code and links look as before.
+
+### Changed
+
+- **BREAKING: requires react-fancy 6.39.0 or newer**, the release that has the policy.
+  **To do:** `npm install @particle-academy/react-fancy@^6.39.0` with this upgrade.
+
 ## [0.5.0] - 2026-12-26
 
 ### Changed
